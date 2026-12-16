@@ -91,19 +91,99 @@ struct Resolved {
     estimated: bool,
 }
 
-/// USDA FoodData Central search. Returns per-100 g nutrients of the best match.
-async fn usda_lookup(core: &Core, query: &str) -> Res<Option<Nutrients>> {
+fn record_event(core: &Core, query: &str, usda: &str, source: &str) {
+    if let Ok(mut w) = core.food_db.write() {
+        *w = Some(crate::engine::FoodDbEvent {
+            at: core.now_ts(),
+            query: query.to_string(),
+            usda: usda.to_string(),
+            source: source.to_string(),
+        });
+    }
+}
+
+fn key_info(core: &Core) -> (String, bool, String) {
+    let k = core.usda_key.read().map(|k| k.clone()).unwrap_or_else(|_| "DEMO_KEY".into());
+    let personal = !k.is_empty() && k != "DEMO_KEY";
+    let hint = if personal {
+        let tail: String = k.chars().rev().take(4).collect::<Vec<_>>().into_iter().rev().collect();
+        format!("…{tail}")
+    } else {
+        String::new()
+    };
+    (k, personal, hint)
+}
+
+/// Which USDA key is active and what the last food lookup used.
+pub fn food_db_status(core: &Core) -> Value {
+    let (_key, personal, hint) = key_info(core);
+    let last = core.food_db.read().ok().and_then(|e| e.clone());
+    json!({
+        "personal_key": personal,
+        "key_hint": hint,
+        "using": if personal { "Your USDA key" } else { "Shared DEMO_KEY" },
+        "last": last.map(|e| json!({ "at": e.at, "query": e.query, "usda": e.usda, "source": e.source })),
+    })
+}
+
+/// Sends one tiny USDA request with the saved key and reports whether it works.
+pub async fn food_db_check(core: &Core) -> Res<Value> {
+    let (key, personal, hint) = key_info(core);
+    let url = format!(
+        "https://api.nal.usda.gov/fdc/v1/foods/search?query=apple&pageSize=1&dataType=Foundation,SR%20Legacy&api_key={}",
+        urlencoding::encode(&key)
+    );
+    let (ok, usda, message) = match core.http.get(url).timeout(std::time::Duration::from_secs(12)).send().await {
+        Ok(r) => {
+            let code = r.status().as_u16();
+            if r.status().is_success() {
+                (true, "ok".to_string(), "USDA FoodData Central answered. Food lookups will use this key.".to_string())
+            } else {
+                let why = match code {
+                    401 | 403 => "USDA rejected this key. Check that you copied the whole key.".to_string(),
+                    429 => "USDA says the daily limit is used up for now. Try again later or use another key.".to_string(),
+                    _ => format!("USDA returned HTTP {code}."),
+                };
+                (false, format!("HTTP {code}"), why)
+            }
+        }
+        Err(_) => (false, "network error".into(), "Could not reach USDA. Check your internet connection.".into()),
+    };
+    record_event(core, "test lookup (apple)", &usda, if ok { "USDA FoodData Central" } else { "test only" });
+    Ok(json!({
+        "ok": ok, "usda": usda, "message": message,
+        "personal_key": personal, "key_hint": hint,
+        "using": if personal { "Your USDA key" } else { "Shared DEMO_KEY" },
+        "last": food_db_status(core)["last"],
+    }))
+}
+
+/// USDA FoodData Central search. Returns the per-100 g nutrients of the best match and a short
+/// outcome text ("ok", "HTTP 401", "network error", "no good match", ...).
+async fn usda_lookup(core: &Core, query: &str) -> Res<(Option<Nutrients>, String)> {
     let key = core.usda_key.read().map(|k| k.clone()).unwrap_or_else(|_| "DEMO_KEY".into());
     let url = format!(
         "https://api.nal.usda.gov/fdc/v1/foods/search?query={}&pageSize=8&dataType=Foundation,SR%20Legacy&api_key={}",
         urlencoding::encode(query),
-        key
+        urlencoding::encode(&key)
     );
-    let resp = core.http.get(url).timeout(std::time::Duration::from_secs(12)).send().await?;
+    let resp = match core.http.get(url).timeout(std::time::Duration::from_secs(12)).send().await {
+        Ok(r) => r,
+        Err(_) => return Ok((None, "network error".into())),
+    };
     if !resp.status().is_success() {
-        return Ok(None); // includes 429 (DEMO_KEY limits): fall through to the AI estimate
+        let code = resp.status().as_u16();
+        let why = match code {
+            401 | 403 => format!("HTTP {code} (key rejected)"),
+            429 => "HTTP 429 (rate limit)".to_string(),
+            _ => format!("HTTP {code}"),
+        };
+        return Ok((None, why)); // includes 429 (DEMO_KEY limits): fall through to the AI estimate
     }
-    let v: Value = resp.json().await?;
+    let v: Value = match resp.json().await {
+        Ok(v) => v,
+        Err(_) => return Ok((None, "bad response".into())),
+    };
     let qt = util::tokens(query);
     let mut best: Option<(f64, &Value)> = None;
     for f in v["foods"].as_array().map(|a| a.iter()).into_iter().flatten() {
@@ -113,9 +193,9 @@ async fn usda_lookup(core: &Core, query: &str) -> Res<Option<Nutrients>> {
             best = Some((score, f));
         }
     }
-    let Some((score, food)) = best else { return Ok(None) };
+    let Some((score, food)) = best else { return Ok((None, "no result".into())) };
     if score < 0.15 {
-        return Ok(None);
+        return Ok((None, "no good match".into()));
     }
     let mut out = Nutrients::new();
     let mut atwater: Option<f64> = None;
@@ -133,7 +213,7 @@ async fn usda_lookup(core: &Core, query: &str) -> Res<Option<Nutrients>> {
             out.insert("energy".into(), e);
         }
     }
-    Ok(if out.is_empty() { None } else { Some(out) })
+    Ok(if out.is_empty() { (None, "no nutrient match".into()) } else { (Some(out), "ok".into()) })
 }
 
 async fn ai_estimate(core: &Core, name: &str, search: &str, cooking: &str) -> Res<Nutrients> {
@@ -174,33 +254,45 @@ async fn lookup(core: &Core, p: &Profile, name: &str, search: &str, cooking: &st
     let ts = core.now_ts();
 
     if let Some((per100, source, estimated)) = core.with_db(|c| db::cache_get(c, &key))? {
+        record_event(core, q, "not called (saved result)", &source);
         return Ok(Resolved { per100, source, estimated });
     }
 
     if country == "india" {
         if let Some(seed) = find_seed(q).or_else(|| find_seed(name)) {
             let mut per100 = seed.per100.clone();
+            let mut usda_outcome = "not called (India seed table)".to_string();
             if let Some(uq) = &seed.usda_query {
-                if let Ok(Some(u)) = usda_lookup(core, uq).await {
-                    for (k, v) in u {
-                        per100.entry(k).or_insert(v);
+                if let Ok((u, outcome)) = usda_lookup(core, uq).await {
+                    usda_outcome = outcome;
+                    if let Some(u) = u {
+                        for (k, v) in u {
+                            per100.entry(k).or_insert(v);
+                        }
                     }
                 }
             }
             let source = "India seed table (approximate)".to_string();
+            record_event(core, q, &usda_outcome, &source);
             core.with_db(|c| db::cache_put(c, &key, &seed.name, &per100, &source, true, ts))?;
             return Ok(Resolved { per100, source, estimated: true });
         }
     }
 
-    if let Ok(Some(per100)) = usda_lookup(core, q).await {
+    let (usda, usda_outcome) = match usda_lookup(core, q).await {
+        Ok((u, outcome)) => (u, outcome),
+        Err(e) => (None, format!("error: {}", util::truncate(&e.to_string(), 60))),
+    };
+    if let Some(per100) = usda {
         let source = "USDA FoodData Central".to_string();
+        record_event(core, q, &usda_outcome, &source);
         core.with_db(|c| db::cache_put(c, &key, q, &per100, &source, false, ts))?;
         return Ok(Resolved { per100, source, estimated: false });
     }
 
     let per100 = ai_estimate(core, name, q, cooking).await?;
     let source = "AI estimate".to_string();
+    record_event(core, q, &format!("not used ({})", usda_outcome), &source);
     core.with_db(|c| db::cache_put(c, &key, q, &per100, &source, true, ts))?;
     Ok(Resolved { per100, source, estimated: true })
 }

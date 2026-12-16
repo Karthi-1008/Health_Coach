@@ -15,6 +15,17 @@ pub struct Session {
     pub account_id: Option<String>,
 }
 
+/// The last food-database lookup in this app run, so the user can see which source was used.
+#[derive(Clone)]
+pub struct FoodDbEvent {
+    pub at: i64,
+    pub query: String,
+    /// What the USDA call did: "ok", "HTTP 401 (key rejected)", "not called (saved result)", ...
+    pub usda: String,
+    /// Where the saved numbers came from: "USDA FoodData Central", "India seed table (approximate)", "AI estimate", ...
+    pub source: String,
+}
+
 pub struct Core {
     pub db: Mutex<Connection>,
     pub http: reqwest::Client,
@@ -22,6 +33,7 @@ pub struct Core {
     pub session: RwLock<Session>,
     pub tz_min: AtomicI32,
     pub usda_key: RwLock<String>,
+    pub food_db: RwLock<Option<FoodDbEvent>>,
 }
 
 impl Core {
@@ -45,6 +57,7 @@ impl Core {
             session: RwLock::new(Session::default()),
             tz_min: AtomicI32::new(0),
             usda_key: RwLock::new("DEMO_KEY".to_string()),
+            food_db: RwLock::new(None),
         })
     }
 

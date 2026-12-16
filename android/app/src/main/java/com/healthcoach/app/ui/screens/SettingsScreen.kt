@@ -34,6 +34,8 @@ import androidx.compose.ui.unit.dp
 import com.healthcoach.app.ui.AppViewModel
 import com.healthcoach.app.ui.UiState
 import com.healthcoach.app.ui.components.fmt
+import java.text.DateFormat
+import java.util.Date
 
 @Composable
 fun SettingsScreen(ui: UiState, vm: AppViewModel) {
@@ -99,7 +101,39 @@ fun SettingsScreen(ui: UiState, vm: AppViewModel) {
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 OutlinedTextField(usda, { usda = it }, label = { Text("USDA API key") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-                OutlinedButton(onClick = { vm.setUsdaKey(usda) }) { Text("Save key") }
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedButton(onClick = { vm.setUsdaKey(usda) }, enabled = !ui.usdaChecking) {
+                        Text(if (ui.usdaChecking) "Checking…" else "Save key")
+                    }
+                    OutlinedButton(onClick = vm::checkFoodDb, enabled = !ui.usdaChecking) { Text("Test connection") }
+                }
+                val db = ui.foodDb
+                if (db != null) {
+                    Text(
+                        "In use: ${db.using}" + if (db.keyHint.isNotBlank()) " (${db.keyHint})" else "",
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                    db.last?.let { last ->
+                        val when_ = runCatching { DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(last.at * 1000)) }.getOrDefault("")
+                        Text(
+                            "Last lookup: ${last.query} → ${last.source} (USDA: ${last.usda})" + if (when_.isNotBlank()) " · $when_" else "",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    } ?: Text(
+                        "No food looked up yet in this session. The card in chat shows the source for each saved food.",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                ui.usdaMessage?.let {
+                    val good = ui.foodDb?.ok == true
+                    Text(
+                        it,
+                        style = MaterialTheme.typography.labelMedium,
+                        color = if (good) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
+                    )
+                }
             }
 
             Text(

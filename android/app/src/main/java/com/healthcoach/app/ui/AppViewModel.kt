@@ -10,6 +10,7 @@ import com.healthcoach.app.core.Core
 import com.healthcoach.app.core.CoreException
 import com.healthcoach.app.core.Dashboard
 import com.healthcoach.app.core.Factor
+import com.healthcoach.app.core.FoodDbStatus
 import com.healthcoach.app.core.History
 import com.healthcoach.app.core.Logged
 import com.healthcoach.app.core.Meal
@@ -49,6 +50,9 @@ data class UiState(
     val selectedHistory: History? = null,
     val sheetCategory: Category? = null,
     val usdaKey: String = "",
+    val foodDb: FoodDbStatus? = null,
+    val usdaChecking: Boolean = false,
+    val usdaMessage: String? = null,
     val remindersEnabled: Boolean = true,
 )
 
@@ -72,7 +76,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             try {
                 Core.setContext(prefs.usdaKey)
-                _ui.update { it.copy(usdaKey = prefs.usdaKey, remindersEnabled = prefs.remindersEnabled) }
+                val dbStatus = runCatching { Core.foodDbStatus() }.getOrNull()
+                _ui.update { it.copy(usdaKey = prefs.usdaKey, foodDb = dbStatus, remindersEnabled = prefs.remindersEnabled) }
                 val profile = Core.profile()
                 if (profile == null) {
                     _ui.update { it.copy(stage = Stage.Onboarding) }
@@ -100,6 +105,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         if (_ui.value.stage == Stage.Home) {
             viewModelScope.launch {
                 runCatching { Core.setContext(prefs.usdaKey) }
+                loadFoodDb()
                 loadDashboard()
             }
         }
@@ -111,6 +117,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     private suspend fun loadChat() {
         runCatching { Core.chatHistory(40) }.onSuccess { h -> _ui.update { it.copy(messages = h) } }
+    }
+
+    private suspend fun loadFoodDb() {
+        runCatching { Core.foodDbStatus() }.onSuccess { s -> _ui.update { it.copy(foodDb = s) } }
     }
 
     private suspend fun loadDashboard() {
@@ -219,6 +229,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                     )
                 }
                 _replies.emit(r.reply)
+                loadFoodDb()
                 if (r.logged.isNotEmpty() || r.lifestyleLogged.isNotEmpty()) loadDashboard()
             } catch (e: CoreException) {
                 val msg = e.message ?: "Something went wrong."
@@ -284,9 +295,31 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun dismissError() = _ui.update { it.copy(error = null) }
 
     fun setUsdaKey(key: String) {
-        prefs.usdaKey = key
-        _ui.update { it.copy(usdaKey = key.trim()) }
-        viewModelScope.launch { runCatching { Core.setContext(key) } }
+        val clean = key.trim()
+        prefs.usdaKey = clean
+        _ui.update { it.copy(usdaKey = clean, usdaChecking = true, usdaMessage = null) }
+        viewModelScope.launch {
+            try {
+                // Sending a new key also clears cached AI estimates, so old foods are looked up again.
+                Core.setContext(clean)
+                val r = Core.foodDbCheck()
+                _ui.update { it.copy(foodDb = r, usdaChecking = false, usdaMessage = r.message) }
+            } catch (e: Exception) {
+                _ui.update { it.copy(usdaChecking = false, usdaMessage = e.message ?: "Could not check the key.") }
+            }
+        }
+    }
+
+    fun checkFoodDb() {
+        _ui.update { it.copy(usdaChecking = true, usdaMessage = null) }
+        viewModelScope.launch {
+            try {
+                val r = Core.foodDbCheck()
+                _ui.update { it.copy(foodDb = r, usdaChecking = false, usdaMessage = r.message) }
+            } catch (e: Exception) {
+                _ui.update { it.copy(usdaChecking = false, usdaMessage = e.message ?: "Could not check the key.") }
+            }
+        }
     }
 
     fun setReminders(enabled: Boolean) {

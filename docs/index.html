@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Health Coach — AI nutrition coach for Android</title>
-<meta name="description" content="Health Coach is an Android app with a Rust core. Talk or type what you ate. It logs food, tracks ~35 health factors, and explains your day.">
-<meta property="og:title" content="Health Coach — your health, logged by conversation">
-<meta property="og:description" content="Android app · Rust core · Jetpack Compose. Bring your own AI key, log food by chat or voice, and see a live dashboard of ~35 health factors.">
-<meta property="og:image" content="assets/banner.svg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%232E7D5B'/%3E%3Cpath d='M32 52S15 41 10 31c-4-8 1-16 9-16 5 0 9 3 13 8 4-5 8-8 13-8 8 0 13 8 9 16-5 10-22 21-22 21Z' fill='%23fff'/%3E%3C/svg%3E">
+<title>Health Coach — talk to your food diary</title>
+<meta name="description" content="Health Coach is an Android app with a Rust core. Tell it what you ate by chat or voice. It logs the food on your phone and shows your day: calories, macros, vitamins, water, sleep and steps.">
+<meta property="og:title" content="Health Coach — talk to your food diary">
+<meta property="og:description" content="Tell it what you ate. It asks only what it needs to know, saves the food, and shows your whole day. Android + Rust, your own AI key, data stays on the phone.">
+<meta property="og:image" content="assets/feature-graphic.jpg">
+<link rel="icon" href="assets/app-icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -16,109 +16,143 @@
 <header class="nav" id="top">
   <div class="wrap nav-in">
     <a class="brand" href="#top" aria-label="Health Coach home">
-      <span class="mark">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.6-9.3-8.6C.9 9 3 5.5 6.6 5.5c2 0 3.6 1.1 5.4 3.2 1.8-2.1 3.4-3.2 5.4-3.2 3.6 0 5.7 3.5 3.9 6.9C19 16.4 12 21 12 21Z" fill="#fff"/></svg>
-      </span>
-      Health Coach
+      <img src="assets/logo-wordmark.png" alt="Health Coach" width="1400" height="375">
     </a>
     <nav class="links" aria-label="Sections">
       <a href="#how">How it works</a>
-      <a href="#demo">Live preview</a>
-      <a href="#features">Features</a>
-      <a href="#screens">Screens</a>
-      <a href="#build">Build</a>
+      <a href="#call">Voice call</a>
+      <a href="#demo">Try the dashboard</a>
+      <a href="#food">Food data</a>
+      <a href="#build">Get the app</a>
     </nav>
     <a class="btn small primary" href="assets/HealthCoach-debug.apk" download>Download APK</a>
   </div>
 </header>
 
 <main>
-<!-- HERO -->
+<!-- ============ HERO ============ -->
 <section class="hero">
-  <div class="hero-grid" aria-hidden="true"></div>
-  <div class="orb a" aria-hidden="true"></div>
-  <div class="orb b" aria-hidden="true"></div>
   <div class="wrap hero-in">
     <div class="hero-copy">
-      <span class="pill"><i class="dot"></i> v0.1.0 · debug APK ready to test</span>
-      <h1>Your health,<br><span class="grad">logged by conversation.</span></h1>
-      <p class="lead">Tell Health Coach what you ate — by chat or voice. It asks the right follow-up, saves the food, and keeps a live dashboard of calories, macros, ~35 nutrients, hydration, sleep and activity.</p>
+      <span class="pill"><i></i> v0.1.0 · debug APK ready to try</span>
+      <h1>You say what you ate.<br><span class="hl">It keeps the day in view.<svg viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8 C 60 2, 140 11, 297 5" fill="none" stroke="#F4893B" stroke-width="3" stroke-linecap="round"/></svg></span></h1>
+      <p class="lead">Health Coach turns a normal sentence — <b>“two idlis and sambar”</b> — into a saved meal and a clear picture of your day. Calories, macros, vitamins, water, sleep and steps, all in one calm screen. <b>Type it or say it.</b></p>
       <div class="cta">
         <a class="btn primary" href="assets/HealthCoach-debug.apk" download>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></svg>
-          Download APK
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></svg>
+          Download the APK
         </a>
-        <a class="btn ghost" href="#demo">Try the live preview</a>
+        <a class="btn ghost" href="#call">See the voice call</a>
       </div>
       <ul class="hero-points">
-        <li><b>Rust core</b><span>Logic, SQLite, AI.</span></li>
-        <li><b>Your key</b><span>12+ AI providers.</span></li>
-        <li><b>Local-first</b><span>Health data on phone.</span></li>
+        <li><span class="ic" style="background:#E3F5F3;color:#1E8A83"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg></span><div><b>Chat or talk</b><span>Type, or use call mode.</span></div></li>
+        <li><span class="ic" style="background:#E4F2EA;color:#2E7D5B"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M14 9l2 2"/></svg></span><div><b>Your own AI key</b><span>13 AI providers to choose from.</span></div></li>
+        <li><span class="ic" style="background:#FFF0E0;color:#C4621D"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span><div><b>Stays on your phone</b><span>Diary in a local database.</span></div></li>
       </ul>
     </div>
     <div class="hero-art">
-      <div class="float-card">
-        <img src="assets/demo.gif" alt="Animation: a user logs idlis and sambar in chat, then the Health Coach dashboard updates its calorie ring and macro cards." width="480" height="800">
+      <div class="phone">
+        <img src="assets/demo.gif" alt="Short animation: a person logs two idlis and sambar in chat, the coach asks a follow-up, and the dashboard rings fill up." width="480" height="800">
       </div>
-      <div class="chip c1"><span class="pulse"></span> Logging…</div>
-      <div class="chip c2">✓ 2 idlis + sambar saved</div>
+      <span class="badge-icon"><img src="assets/app-icon.png" alt="" width="512" height="484"></span>
+      <div class="float f1"><span class="swatch"></span> Your turn — listening</div>
+      <div class="float f2"><span class="swatch"></span> Saved to your diary</div>
+      <div class="float f3">✓ 2 idlis + sambar</div>
     </div>
   </div>
 </section>
 
-<!-- TICKER -->
-<div class="ticker" aria-hidden="true">
-  <div class="ticker-track">
-    <span>Kotlin</span><span>Jetpack Compose</span><span>Material 3</span><span>Rust</span><span>JNI</span><span>SQLite</span><span>WorkManager</span><span>EncryptedSharedPreferences</span><span>USDA FoodData</span><span>SpeechRecognizer + TTS</span>
-    <span>Kotlin</span><span>Jetpack Compose</span><span>Material 3</span><span>Rust</span><span>JNI</span><span>SQLite</span><span>WorkManager</span><span>EncryptedSharedPreferences</span><span>USDA FoodData</span><span>SpeechRecognizer + TTS</span>
-  </div>
-</div>
-
-<!-- HOW IT WORKS -->
+<!-- ============ HOW IT WORKS ============ -->
 <section class="section" id="how">
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="eyebrow">How it works</span>
-      <h2>From “two idlis and sambar” to a tracked day</h2>
-      <p>One Kotlin → Rust boundary. Every action is JSON. No UI code touches the database or an AI provider.</p>
+      <h2>Three small moments, then it feels normal</h2>
+      <p>You do not fill in forms for every meal. You just say what you ate. The app does the asking, the maths and the filing.</p>
     </div>
 
-    <div class="steps">
-      <article class="step reveal">
-        <span class="num">01</span>
-        <h3>Set up your profile</h3>
-        <p>Three quick steps: age, gender, height, weight, place, language, diet, activity, goal, conditions and allergies. BMI is calculated on the phone.</p>
-      </article>
-      <article class="step reveal">
-        <span class="num">02</span>
-        <h3>Pick an AI provider</h3>
-        <p>Choose from a list and paste your key. Base URL, protocol and model are picked for you. The key goes into Keystore-backed encrypted storage.</p>
-      </article>
-      <article class="step reveal">
-        <span class="num">03</span>
-        <h3>Chat or talk</h3>
-        <p>The coach asks follow-ups — quantity, quality, packaged label values, homemade ingredients. Then the Rust core saves the food and the dashboard updates.</p>
-      </article>
-      <article class="step reveal">
-        <span class="num">04</span>
-        <h3>Read your day</h3>
-        <p>One scrollable screen: calorie ring, quick logging, “for you” factors, and flip cards per category. Tap any factor for a 7-day chart.</p>
-      </article>
+    <div class="art-wide reveal">
+      <img src="assets/onboarding-art.jpg" alt="Three illustrations: a man telling his phone about a meal, a set of coloured rings filling up, and a woman reading a nutrition label on a packet." width="1500" height="793" loading="lazy">
+    </div>
+    <div class="caption-row reveal">
+      <div class="cap"><span class="num">1</span><div><b>Tell it what you ate</b><span>Type it or say it. A rough sentence is enough to start.</span></div></div>
+      <div class="cap"><span class="num">2</span><div><b>Answer only what is missing</b><span>“Homemade or packet? Small or medium?” One short question at a time.</span></div></div>
+      <div class="cap"><span class="num">3</span><div><b>Watch your day fill in</b><span>The rings and cards update right away, with gentle nudges.</span></div></div>
     </div>
 
-    <div class="arch reveal">
-      <img src="assets/architecture.svg" alt="Architecture diagram: Jetpack Compose UI → AppViewModel → Core.kt → NativeCore → JNI → Rust api.rs, with chat, nutrition, dashboard and targets modules, SQLite, AI providers, USDA food data and web search." width="1200" height="640" loading="lazy">
+    <div class="arch-wrap reveal">
+      <h3>Under the hood, one clean line</h3>
+      <p>The Android side only draws the screens. All the thinking — reading the AI's answer, looking up food values, saving meals and working out your day — happens in one Rust library on the phone.</p>
+      <div class="arch">
+        <img src="assets/architecture.svg" alt="Architecture diagram: Compose screens call the Rust core over one JSON boundary. Rust handles chat, food lookup, database, targets and providers." width="1200" height="640" loading="lazy">
+      </div>
+      <div class="mini-notes">
+        <div class="mini-note"><b>Packaged food?</b> Your label values win. Read out the numbers once and they are saved.</div>
+        <div class="mini-note"><b>Homemade dish?</b> The coach asks for the main ingredients and adds them up for you.</div>
+        <div class="mini-note"><b>Still unsure?</b> A value that comes from the AI is marked “approximate”, so you always know.</div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- LIVE VISUALIZER -->
-<section class="section alt" id="demo">
+<!-- ============ VOICE CALL ============ -->
+<section class="section alt" id="call">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="eyebrow">Live preview</span>
-      <h2>Tap a food. Watch the day update.</h2>
-      <p>This is an interactive preview of the dashboard logic. It runs in your browser, not on Android. The real app uses the same categories, rings and status colors.</p>
+      <span class="eyebrow">Voice call</span>
+      <h2>A call that takes turns</h2>
+      <p>In a call, the coach and you were talking over each other. Now each turn is clear: you speak, the coach thinks, the coach speaks, a short gap, then your turn again. You can see who is talking, and you can cut in at any time.</p>
+    </div>
+
+    <div class="call-grid">
+      <div class="call-card reveal" id="callCard">
+        <div class="call-top">
+          <div class="who"><img src="assets/app-icon.png" alt="" width="512" height="484"> Your coach</div>
+          <span class="call-state off" id="cState">Call off</span>
+        </div>
+        <div class="chips">
+          <span class="chip you" id="cYou">You</span>
+          <span class="chip coach" id="cCoach">Coach</span>
+        </div>
+        <div class="orb-wrap">
+          <div class="orb ready paused" id="cOrb" aria-hidden="true">
+            <span id="cOrbIcon"><span class="bar b1"></span><span class="bar b2"></span><span class="bar b3"></span></span>
+          </div>
+          <div class="call-title" id="cTitle">Call off</div>
+          <div class="call-hint" id="cHint">Tap “Start call” to watch one call move from turn to turn.</div>
+          <div class="call-live" id="cLive"></div>
+        </div>
+        <div class="call-btns">
+          <button class="btn primary" type="button" id="cStart">Start call</button>
+          <button class="btn stop" type="button" id="cInterrupt" hidden>Interrupt &amp; talk</button>
+          <button class="btn ghost" type="button" id="cEnd" hidden>End call</button>
+        </div>
+        <div class="call-log" id="cLog" aria-live="polite">
+          <div class="log-line note">This is a small preview of the call screen. It runs in your browser.</div>
+        </div>
+      </div>
+
+      <div class="call-copy reveal">
+        <img src="assets/voice-call.svg" alt="Diagram of a call in four turns: you speak with the mic on, the coach thinks with the mic off, the coach speaks with the mic off, then a 0.5 second gap before the mic turns on again." width="1200" height="430" loading="lazy">
+        <ul class="call-points">
+          <li><i style="background:#2BB0A6"></i><span><b>Mic on only on your turn.</b> While the coach thinks or speaks, the mic is off. The phone never hears its own voice.</span></li>
+          <li><i style="background:#F4893B"></i><span><b>Tap “Interrupt &amp; talk”</b> while the coach is speaking. The voice stops at once and your turn starts.</span></li>
+          <li><i style="background:#8A9A90"></i><span><b>A short gap after each reply.</b> The next turn starts half a second later, so the last word of the reply is not picked up.</span></li>
+          <li><i style="background:#2E7D5B"></i><span><b>It waits for you to start.</b> A silent moment or a failed try does not end the call. The mic simply opens again.</span></li>
+        </ul>
+        <p class="fine">This preview is a scripted demo. The real call uses the phone's speech recognition and text-to-speech. It has not been tested on a phone yet.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DASHBOARD VISUALIZER ============ -->
+<section class="section" id="demo">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Try the dashboard</span>
+      <h2>Add a food. Watch the day change.</h2>
+      <p>Tap a food to add it. The calorie ring, the macros, the coach line and the flip card all move together, the same way they do in the app.</p>
     </div>
 
     <div class="viz reveal">
@@ -130,7 +164,7 @@
                 <h3>Good evening, Karthi</h3>
                 <p id="vDate">Wednesday, 16 December</p>
               </div>
-              <span class="vgear">☼</span>
+              <span class="vgear" aria-hidden="true">☼</span>
             </div>
 
             <div class="vcard">
@@ -141,15 +175,15 @@
                 <div class="vmacros">
                   <div class="macro">
                     <div class="ring sm" id="vProRing" style="--c:var(--purple);--p:0"><div class="rv"></div></div>
-                    <div class="mt"><span>Protein</span><b><span id="vPro">0</span><em id="vProT"> / 110 g</em></b></div>
+                    <div class="mt"><span>Protein</span><b><span id="vPro">0</span><em> / 110 g</em></b></div>
                   </div>
                   <div class="macro">
                     <div class="ring sm" id="vCarbRing" style="--c:var(--teal);--p:0"><div class="rv"></div></div>
-                    <div class="mt"><span>Carbs</span><b><span id="vCarb">0</span><em id="vCarbT"> / 270 g</em></b></div>
+                    <div class="mt"><span>Carbs</span><b><span id="vCarb">0</span><em> / 270 g</em></b></div>
                   </div>
                   <div class="macro">
                     <div class="ring sm" id="vFatRing" style="--c:var(--blue);--p:0"><div class="rv"></div></div>
-                    <div class="mt"><span>Fat</span><b><span id="vFat">0</span><em id="vFatT"> / 70 g</em></b></div>
+                    <div class="mt"><span>Fat</span><b><span id="vFat">0</span><em> / 70 g</em></b></div>
                   </div>
                 </div>
               </div>
@@ -161,16 +195,16 @@
             <div class="vminis">
               <div class="vmini p1"><small>Protein</small><b id="vMiniPro">0%</b><span id="vMiniProV">0 / 110 g</span></div>
               <div class="vmini p2"><small>Fibre</small><b id="vMiniFib">0%</b><span id="vMiniFibV">0 / 30 g</span></div>
-              <div class="vmini p3"><small>Water</small><b id="vMiniWat">0%</b><span id="vMiniWatV">0 / 2.5 L</span></div>
+              <div class="vmini p3"><small>Water</small><b id="vMiniWat">0%</b><span id="vMiniWatV">1.0 / 2.5 L</span></div>
             </div>
 
             <div class="vfc-wrap">
-              <div class="vfc" id="vFlip" tabindex="0" role="button" aria-label="Flip the macro card">
+              <div class="vfc" id="vFlip" tabindex="0" role="button" aria-label="Flip the macro card to see nudges">
                 <div class="vfc-face front">
                   <div class="vfc-head">
                     <div class="ring sm" id="vFcRing" style="--c:var(--purple);--p:0"><div class="rv"><b id="vFcPct">0%</b></div></div>
                     <div><h4>Macros</h4><p id="vFcSub">0 of 3 on track</p></div>
-                    <span class="vflip">↻</span>
+                    <span class="vflip" aria-hidden="true">↻</span>
                   </div>
                   <div class="vfrow"><span class="vdot" style="background:var(--purple)">P</span><div class="vfm"><div class="vl"><b>Protein</b><span id="vFPro">0 / 110 g</span></div><div class="vbar"><i id="vBarPro" style="background:var(--purple)"></i></div></div></div>
                   <div class="vfrow"><span class="vdot" style="background:var(--teal)">C</span><div class="vfm"><div class="vl"><b>Carbs</b><span id="vFCarb">0 / 270 g</span></div><div class="vbar"><i id="vBarCarb" style="background:var(--teal)"></i></div></div></div>
@@ -179,18 +213,18 @@
                 <div class="vfc-face back">
                   <div class="vfc-head">
                     <div class="ring sm" id="vFcRing2" style="--c:var(--purple);--p:0"><div class="rv"><b id="vFcPct2">0%</b></div></div>
-                    <div><h4>Macros</h4><p>tap to flip back</p></div>
+                    <div><h4>Macros</h4><p id="vFcSub2">tap to flip back</p></div>
                   </div>
                   <div class="vfrow"><span class="vdot" style="background:var(--purple)">P</span><div class="vfm"><div class="vl"><b>Protein</b><span id="vFProS">No data yet</span></div><div class="vbar"><i id="vBarPro2" style="background:var(--purple)"></i></div><div class="vnudge" id="vNudgePro">Protein builds muscle and keeps you full.</div></div></div>
                   <div class="vfrow"><span class="vdot" style="background:var(--teal)">C</span><div class="vfm"><div class="vl"><b>Carbs</b><span id="vFCarbS">No data yet</span></div><div class="vbar"><i id="vBarCarb2" style="background:var(--teal)"></i></div><div class="vnudge">Prefer whole grains over refined flour.</div></div></div>
-                  <div class="vfrow"><span class="vdot" style="background:var(--blue)">F</span><div class="vfm"><div class="vl"><b>Fat</b><span id="vFFatS">No data yet</span></div><div class="vbar"><i id="vBarFat2" style="background:var(--blue)"></i></div><div class="vnudge">Nuts, seeds and ghee in small amounts.</div></div></div>
+                  <div class="vfrow"><span class="vdot" style="background:var(--blue)">F</span><div class="vfm"><div class="vl"><b>Fat</b><span id="vFFatS">No data yet</span></div><div class="vbar"><i id="vBarFat2" style="background:var(--blue)"></i></div><div class="vnudge">Nuts, seeds and a little ghee go a long way.</div></div></div>
                 </div>
               </div>
             </div>
 
             <div class="vfabs">
               <button class="vfab" type="button" data-add="water">+250 ml water</button>
-              <button class="vfab" type="button" data-add="sleep">Sleep 7.5 h</button>
+              <button class="vfab" type="button" data-add="water2">+1 L water</button>
             </div>
           </div>
         </div>
@@ -198,15 +232,18 @@
 
       <div class="viz-panel">
         <h3>Food diary <span id="vMealCount">0 items</span></h3>
-        <p class="hint">Tap items to add them. Tap again to add another. The rings animate with each change.</p>
+        <p class="hint">Tap an item to add one serving. Tap it again for another. Under each save you see which food database answered.</p>
         <div class="foods" id="foods">
-          <button class="food" data-id="idli"><span class="fi">🍚</span><span class="fn">2 idlis</span><span class="fk">210 kcal · 8 g protein</span></button>
-          <button class="food" data-id="sambar"><span class="fi">🥣</span><span class="fn">Sambar bowl</span><span class="fk">130 kcal · 4 g protein</span></button>
-          <button class="food" data-id="dal"><span class="fi">🍲</span><span class="fn">Dal bowl</span><span class="fk">180 kcal · 9 g protein</span></button>
-          <button class="food" data-id="paneer"><span class="fi">🧀</span><span class="fn">Paneer 100 g</span><span class="fk">265 kcal · 18 g protein</span></button>
-          <button class="food" data-id="eggs"><span class="fi">🥚</span><span class="fn">2 eggs</span><span class="fk">155 kcal · 13 g protein</span></button>
-          <button class="food" data-id="coffee"><span class="fi">☕</span><span class="fn">Filter coffee</span><span class="fk">90 kcal · 3 g protein</span></button>
-          <button class="food" data-id="banana"><span class="fi">🍌</span><span class="fn">Banana</span><span class="fk">105 kcal · 1 g protein</span></button>
+          <button class="food" data-id="idli" data-src="seed"><span class="fi">🍚</span><span class="fn">2 idlis</span><span class="fk">210 kcal · 8 g protein</span></button>
+          <button class="food" data-id="sambar" data-src="seed"><span class="fi">🥣</span><span class="fn">Sambar bowl</span><span class="fk">130 kcal · 4 g protein</span></button>
+          <button class="food" data-id="dal" data-src="seed"><span class="fi">🍲</span><span class="fn">Dal bowl</span><span class="fk">180 kcal · 9 g protein</span></button>
+          <button class="food" data-id="eggs" data-src="usda"><span class="fi">🥚</span><span class="fn">2 boiled eggs</span><span class="fk">155 kcal · 13 g protein</span></button>
+          <button class="food" data-id="paneer" data-src="usda"><span class="fi">🧀</span><span class="fn">Paneer 100 g</span><span class="fk">265 kcal · 18 g protein</span></button>
+          <button class="food" data-id="banana" data-src="usda"><span class="fi">🍌</span><span class="fn">Banana</span><span class="fk">105 kcal · 1 g protein</span></button>
+          <button class="food" data-id="coffee" data-src="usda"><span class="fi">☕</span><span class="fn">Filter coffee</span><span class="fk">90 kcal · 3 g protein</span></button>
+        </div>
+        <div class="saved" id="vSaved">
+          <span>Saved card will appear here with the food's data source.</span>
         </div>
         <div class="viz-actions">
           <button class="btn small ghost" type="button" id="vReset">Reset day</button>
@@ -218,76 +255,142 @@
           <span><i style="background:#E8A33D"></i>Building up / near</span>
           <span><i style="background:#E05252"></i>Low / over</span>
         </div>
-        <p class="fine">Preview only. Food values are approximate examples. The app uses USDA FoodData Central, a small India seed table, and AI estimates marked “estimated”.</p>
+        <p class="fine">Preview only, with example values. In the app a food is checked in this order: saved result, India seed table, USDA FoodData Central, then an AI estimate marked “approximate”.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- FEATURES -->
-<section class="section" id="features">
+<!-- ============ FOOD DATA ============ -->
+<section class="section alt" id="food">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="eyebrow">What is inside</span>
-      <h2>Built like a real product, not a demo</h2>
-      <p>The Kotlin layer only renders. All logic, storage, provider calls and calculations live in one Rust library.</p>
+      <span class="eyebrow">Food data</span>
+      <h2>You can see which database answered</h2>
+      <p>You can paste your own free USDA FoodData Central key in Settings. The app now shows the key it is using, whether that key works, and what the last lookup did. Every saved food also shows its source.</p>
     </div>
-    <div class="features">
-      <article class="feat reveal"><span class="fic" style="background:rgba(139,111,214,.16);color:#B9A6F5">💬</span><h3>Chat that logs food</h3><p>A strict JSON protocol tells the AI when to ask a follow-up and when a food is clear enough to save. Homemade dishes, packaged labels and portions are handled.</p></article>
-      <article class="feat reveal"><span class="fic" style="background:rgba(43,176,166,.16);color:#7FE0D7">🎙</span><h3>Hands-free voice mode</h3><p>Tap the mic to dictate one message, or start a call: listen, think, speak, listen again. Works with every provider using phone speech recognition and TTS.</p></article>
-      <article class="feat reveal"><span class="fic" style="background:rgba(244,137,59,.16);color:#FFB27A">📊</span><h3>~35 tracked factors</h3><p>Macros, vitamins, minerals, hydration, sleep, activity and body. Add a factor by adding one row in <code>nutrients.rs</code>.</p></article>
-      <article class="feat reveal"><span class="fic" style="background:rgba(59,154,225,.16);color:#8FC9F5">🃏</span><h3>Flip-card dashboard</h3><p>Each category is a card: ring, headline and top factors on the front; nudges and all factors on the back. Cards that need attention pulse and sort to the top.</p></article>
-      <article class="feat reveal"><span class="fic" style="background:rgba(111,211,166,.16);color:#9BF0C8">🎯</span><h3>Personal targets</h3><p>A deterministic baseline from WHO/FAO/NIH values, then AI refinement grounded by web search, with sanity guards. Saved on the phone.</p></article>
-      <article class="feat reveal"><span class="fic" style="background:rgba(224,104,154,.16);color:#F0A0C2">🔔</span><h3>Smart reminders</h3><p>WorkManager wakes every ~2 hours. The Rust core decides if a notification is worth sending — no spam for missing data or partial days.</p></article>
-      <article class="feat reveal"><span class="fic" style="background:rgba(232,163,61,.16);color:#F3C47F">🔑</span><h3>Bring your own key</h3><p>Gemini, Groq, OpenRouter, Cerebras, Mistral, OpenAI, Anthropic, xAI, DeepSeek, Together, Ollama and Cloudflare. Keys stay in Keystore-backed storage.</p></article>
-      <article class="feat reveal"><span class="fic" style="background:rgba(255,255,255,.08);color:#EAF3EE">🛡</span><h3>Honest data states</h3><p>A nutrient total is marked “partial” when logged foods lack values, and low alarms are suppressed. Estimated values are flagged in the UI.</p></article>
+
+    <div class="food-flow reveal">
+      <img src="assets/food-lookup.svg" alt="Food lookup path: saved result first, then India seed table, then USDA FoodData Central with your key, then an AI estimate. The saved card shows the data source." width="1200" height="400" loading="lazy">
+    </div>
+
+    <div class="settings-grid">
+      <div class="set-card reveal">
+        <h3>Food database · Settings card preview</h3>
+        <p>Try it with any text. A key under 20 characters is treated as a bad key, to show the error state.</p>
+        <form class="field" id="fdbForm" autocomplete="off">
+          <input id="fdbKey" type="text" placeholder="Paste a USDA API key (or leave empty for DEMO_KEY)" aria-label="USDA API key">
+          <button class="btn small primary" type="submit" id="fdbBtn">Save key</button>
+        </form>
+        <div class="set-line" id="fdbUsing">In use: Shared DEMO_KEY</div>
+        <div class="set-line sub" id="fdbLast">No food looked up yet in this session.</div>
+        <div class="set-msg ok" id="fdbMsg" role="status"></div>
+        <p class="fine">This is a preview of the Settings card. It does not contact USDA. In the app, “Save key” sends one small test request and reports the real answer.</p>
+      </div>
+
+      <div class="set-card reveal">
+        <h3>What changed in the app</h3>
+        <div class="food-explain">
+          <div class="row"><span class="n">1</span><span><b>The key is actually sent.</b> The app now hands the key to the core every time, and an empty box goes back to the shared <code>DEMO_KEY</code>.</span></div>
+          <div class="row"><span class="n">2</span><span><b>Save key tests it.</b> One tiny USDA request checks the key at once: “USDA FoodData Central answered”, a rejected key, or a used-up daily limit.</span></div>
+          <div class="row"><span class="n">3</span><span><b>Old estimates are retried.</b> When you add a personal key, earlier AI-only values in the food cache are cleared so the next lookup asks USDA.</span></div>
+          <div class="row"><span class="n">4</span><span><b>Each saved food names its source.</b> In chat, under “Saved to your diary”, you see “Data: USDA FoodData Central”, “Data: India seed table (approximate)” or “Data: AI estimate”.</span></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- SCREENS -->
-<section class="section alt" id="screens">
+<!-- ============ SCREENS ============ -->
+<section class="section" id="screens">
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="eyebrow">Screens</span>
-      <h2>A calm, warm interface</h2>
-      <p>Compose UI mockups that match the app’s Material 3 theme: sage green, warm orange, cream background. The debug APK has not been run on a device yet — check these on your phone.</p>
+      <h2>A warm, quiet place to keep your day</h2>
+      <p>Soft cream, sage green and a little orange. The same look runs through the app, the logo and the illustrations you see here.</p>
     </div>
     <div class="gallery">
-      <figure class="reveal"><img src="assets/screen-onboarding.png" alt="Onboarding screen: name, age, gender chips, height, weight and a calculated BMI card." loading="lazy"><figcaption><b>01 · Onboarding</b><span>Three steps, saved locally.</span></figcaption></figure>
-      <figure class="reveal"><img src="assets/screen-chat.png" alt="Chat screen: user says two idlis and sambar; the coach asks a follow-up, then shows saved to your diary." loading="lazy"><figcaption><b>02 · Chat + voice</b><span>The coach asks, then logs.</span></figcaption></figure>
-      <figure class="reveal"><img src="assets/screen-home.png" alt="Dashboard: calorie ring 1,270 of 2,150 kcal, macro rings, coach nudge, for-you cards and a Macros flashcard." loading="lazy"><figcaption><b>03 · Dashboard</b><span>Rings, nudges, flip cards.</span></figcaption></figure>
+      <figure class="reveal"><img src="assets/screen-onboarding.png" alt="Onboarding screen preview with name, age, gender, height, weight and a BMI card." loading="lazy"><figcaption><b>01 · Onboarding</b><span>Three short steps, saved on the phone.</span></figcaption></figure>
+      <figure class="reveal"><img src="assets/screen-chat.png" alt="Chat screen preview: the user logs two idlis and sambar, the coach asks a follow-up, then shows the saved foods." loading="lazy"><figcaption><b>02 · Chat and voice</b><span>The coach asks, then saves.</span></figcaption></figure>
+      <figure class="reveal"><img src="assets/screen-home.png" alt="Dashboard screen preview with a calorie ring, macro rings, a coach line, cards for you and a flash card." loading="lazy"><figcaption><b>03 · Dashboard</b><span>Rings, nudges and flip cards.</span></figcaption></figure>
+    </div>
+    <p class="fine" style="text-align:center">These three are design previews made from the app's theme. Real phone screenshots will come after the first device test.</p>
+
+    <div class="brand-row">
+      <div class="brand-card reveal">
+        <div class="pic"><img src="assets/splash.jpg" alt="Splash illustration: a bowl of vegetables and fruit with leaves and a warm orange sun." loading="lazy"></div>
+        <div><b>Splash illustration</b><span>A bowl of good food to open the app. The Android launcher still uses a placeholder icon for now.</span></div>
+      </div>
+      <div class="brand-card reveal">
+        <div class="pic"><img src="assets/empty-state.jpg" alt="Empty-state illustration: a line drawing of a plate with a fork and spoon and a small leaf." loading="lazy"></div>
+        <div><b>Empty state</b><span>Before your first meal, the dashboard stays calm and shows one simple line to get you started.</span></div>
+      </div>
+      <div class="brand-card reveal">
+        <div class="pic contain"><img src="assets/monochrome-icon.png" alt="Monochrome heart-leaf icon for notifications and themed icons." loading="lazy"></div>
+        <div><b>Icon and mark</b><span>A heart shaped like a leaf, with a small sun. It carries the green and orange through the whole brand.</span></div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- BUILD -->
+<!-- ============ FEATURES ============ -->
+<section class="section alt" id="features">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">What is inside</span>
+      <h2>Small set of things, done with care</h2>
+      <p>No account, no feed, no ads. You bring an AI key, the app keeps your diary, and the numbers add up on the phone.</p>
+    </div>
+    <div class="features">
+      <article class="feat reveal"><span class="fic" style="background:#F1ECFB;color:#5C43A8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12Z"/></svg></span><h3>Chat that saves your food</h3><p>A strict reply format tells the AI when to ask one more thing and when a food is clear enough to save. Homemade dishes, packet labels and portions are all handled.</p></article>
+      <article class="feat reveal"><span class="fic" style="background:#E3F5F3;color:#1E8A83"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg></span><h3>Hands-free call mode</h3><p>Clear turns: you speak, it thinks, it speaks, a short gap, then you again. Tap “Interrupt &amp; talk” at any time. Works with every provider through the phone's own speech tools.</p></article>
+      <article class="feat reveal"><span class="fic" style="background:#FFF0E0;color:#C4621D"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="12" width="4" height="8" rx="1"/><rect x="10" y="7" width="4" height="13" rx="1"/><rect x="17" y="4" width="4" height="16" rx="1"/></svg></span><h3>About 35 things tracked</h3><p>Macros, vitamins, minerals, water, sleep, steps, activity and body weight. Each one has a ring, a status and a simple nudge.</p></article>
+      <article class="feat reveal"><span class="fic" style="background:#E8F1FB;color:#1F5E96"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="14" height="15" rx="3"/><path d="M8 3h10a3 3 0 0 1 3 3v11"/></svg></span><h3>Flip cards</h3><p>Each category is a card. The front shows a ring and the top factors. Flip it for nudges and the full list. Cards that need a look rise to the top.</p></article>
+      <article class="feat reveal"><span class="fic" style="background:#E4F2EA;color:#2E7D5B"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></span><h3>Targets that fit you</h3><p>Starts from WHO and standard adult values, then the AI can refine them for your age, country and health conditions, using a web search. Saved on the phone.</p></article>
+      <article class="feat reveal"><span class="fic" style="background:#FFF0E0;color:#C4621D"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 7 2.5 7h-17S6 15 6 9Z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span><h3>Quiet reminders</h3><p>The phone checks in every two hours or so. The core only sends a reminder when there is something useful to say — never for missing data.</p></article>
+      <article class="feat reveal"><span class="fic" style="background:#E3F5F3;color:#1E8A83"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M14 9l2 2"/></svg></span><h3>Your key, encrypted</h3><p>Gemini, Groq, OpenRouter, NVIDIA NIM, Cerebras, SambaNova, Cohere, Mistral, DeepSeek, OpenAI, Anthropic, xAI and Cloudflare. The key stays in encrypted storage on the phone.</p></article>
+      <article class="feat reveal"><span class="fic" style="background:#E4F2EA;color:#2E7D5B"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3Z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>Honest numbers</h3><p>If some foods lack a value, the total is marked partial and no “low” alarm is raised. Anything estimated is shown as approximate.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GET THE APP ============ -->
 <section class="section" id="build">
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="eyebrow">Get the app</span>
-      <h2>Download, install, test</h2>
-      <p>The debug APK is signed with the Android debug key. It installs beside nothing — allow “Install unknown apps” on the phone, then open the file.</p>
+      <h2>Install it, try it, tell me what breaks</h2>
+      <p>This is an early debug build. It is signed with the Android debug key and has not been opened on a phone yet. Your notes will shape the next version.</p>
+    </div>
+
+    <div class="feature-band reveal">
+      <img src="assets/feature-graphic.jpg" alt="Health Coach feature graphic: a phone with the dashboard and a spread of Indian food — dal, roti, salad, orange and avocado." width="1600" height="781" loading="lazy">
     </div>
 
     <div class="build-grid">
       <div class="download-card reveal">
-        <h3>HealthCoach-debug.apk</h3>
-        <p>26 MB · arm64-v8a + armeabi-v7a · Android 8.0 (API 26) and newer · debug signed</p>
+        <div class="app-row">
+          <img src="assets/app-icon.png" alt="" width="512" height="484">
+          <div>
+            <h3>HealthCoach-debug.apk</h3>
+            <div class="meta">31 MB · arm64-v8a + armeabi-v7a</div>
+          </div>
+        </div>
+        <p>Android 8.0 (API 26) and newer. Allow “Install unknown apps” for your browser or file manager, open the file, and install.</p>
         <div class="cta">
           <a class="btn primary" href="assets/HealthCoach-debug.apk" download>Download APK</a>
           <a class="btn ghost" href="https://github.com/Karthi-1008/Health_Coach" target="_blank" rel="noopener">View source on GitHub</a>
         </div>
-        <p class="fine">The app has not been run on a device yet. Keep a note of what breaks and open an issue.</p>
+        <p class="fine">Not run on a device yet. If something fails, open an issue with the steps you took.</p>
       </div>
 
       <div class="code-card reveal">
-        <div class="code-head"><i></i><i></i><i></i><span>Install from source</span></div>
-<pre><code><span class="c"># 1. Rust targets + cargo-ndk</span>
+        <div class="code-head"><i></i><i></i><i></i><span>Build it yourself</span></div>
+<pre><code><span class="c"># 1. Rust phone targets + cargo-ndk</span>
 rustup target add aarch64-linux-android armv7-linux-androideabi
 cargo install cargo-ndk
 
-<span class="c"># 2. Rust unit tests (host build)</span>
+<span class="c"># 2. Rust unit tests on your computer</span>
 cd rust-core &amp;&amp; cargo test
 
 <span class="c"># 3. Build the debug APK (builds Rust first)</span>
@@ -300,16 +403,18 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk</code></pre>
     </div>
 
     <div class="notes reveal">
-      <h3>What is not verified yet</h3>
+      <h3>Not verified yet — please read</h3>
       <ul>
-        <li><b>Device test</b> — the APK builds, but it has not been opened on a phone.</li>
-        <li><b>Provider facts</b> — free-tier limits, fallback model names and prices came from Dec 2026 web snippets. Check each provider’s official page.</li>
-        <li><b>Cloudflare</b> — needs an account id. The app tries to discover it from the token, or you can paste <code>ACCOUNT_ID:TOKEN</code>.</li>
-        <li><b>Indian food values</b> — the ~40 seed foods are approximate, not from IFCT 2017. Replace with a real import.</li>
-        <li><b>USDA</b> — uses <code>DEMO_KEY</code> by default, which is rate limited. Add a free personal key in Settings.</li>
-        <li><b>Web search</b> — reads DuckDuckGo HTML, not an official API. Failures are ignored and baseline targets still work.</li>
-        <li><b>Targets</b> — adult-oriented approximations. Pregnancy, children and medical conditions need AI refinement and review by a professional.</li>
-        <li><b>Not in v1</b> — photo input, offline chat queue, data export, Kotlin tests, custom launcher icon, full UI localisation.</li>
+        <li><b>Device test</b> — the APK builds, but no one has opened it on a phone yet.</li>
+        <li><b>Voice on real phones</b> — silence timing and speech recognition differ by phone, and some phones need internet for speech.</li>
+        <li><b>Provider facts</b> — free limits, model names and prices came from web notes. Check each provider's own page.</li>
+        <li><b>Cloudflare</b> — needs an account id. Paste <code>ACCOUNT_ID:TOKEN</code>, or let the app try to find it.</li>
+        <li><b>Indian food values</b> — the small seed table is approximate, not from IFCT 2017.</li>
+        <li><b>USDA key</b> — the shared <code>DEMO_KEY</code> is used until you save your own key in Settings.</li>
+        <li><b>Web search</b> — reads DuckDuckGo's HTML page, which is not an official API. If it fails, standard targets are used.</li>
+        <li><b>Targets</b> — adult approximations. Pregnancy, children and medical conditions need a professional's review.</li>
+        <li><b>App icon</b> — the new logo and illustrations are on this site and in the README; the Android launcher icon is still a placeholder.</li>
+        <li><b>Screens and GIF</b> — design previews made from the app's theme, not phone screenshots.</li>
       </ul>
     </div>
   </div>
@@ -318,12 +423,14 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk</code></pre>
 
 <footer>
   <div class="wrap foot">
-    <div class="brand">
-      <span class="mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.6-9.3-8.6C.9 9 3 5.5 6.6 5.5c2 0 3.6 1.1 5.4 3.2 1.8-2.1 3.4-3.2 5.4-3.2 3.6 0 5.7 3.5 3.9 6.9C19 16.4 12 21 12 21Z" fill="#fff"/></svg></span>
-      Health Coach
+    <img src="assets/logo-wordmark.png" alt="Health Coach" width="1400" height="375">
+    <p>General guidance only, not medical advice. Your diary, profile and targets stay in a database on your phone.</p>
+    <div class="links-row">
+      <a href="https://github.com/Karthi-1008/Health_Coach" target="_blank" rel="noopener">GitHub</a>
+      <a href="assets/HealthCoach-debug.apk" download>Download APK</a>
+      <a href="#top">Back to top ↑</a>
     </div>
-    <p>General guidance, not medical advice. Health (nutrition, sleep, activity) data stays on the phone.</p>
-    <p class="copy">v0.1.0 · Rust core + Kotlin/Compose · MIT licensed</p>
+    <p class="copy">v0.1.0 · Kotlin and Jetpack Compose on Android · Rust core · MIT licensed</p>
   </div>
 </footer>
 

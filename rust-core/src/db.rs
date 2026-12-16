@@ -218,6 +218,12 @@ pub fn cache_put(c: &Connection, key: &str, name: &str, per100: &Nutrients, sour
     Ok(())
 }
 
+/// Drops cached AI estimates so foods are looked up again, for example after the user adds a USDA key.
+pub fn cache_clear_estimates(c: &Connection) -> Res<()> {
+    c.execute("DELETE FROM food_cache WHERE source='AI estimate'", [])?;
+    Ok(())
+}
+
 // ---------- chat messages ----------
 
 pub fn add_message(c: &Connection, ts: i64, role: &str, content: &str, raw: &str, via: &str) -> Res<()> {

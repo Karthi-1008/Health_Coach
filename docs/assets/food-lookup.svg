@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-label="Food lookup path: a food name first checks the saved result cache, then the India seed table, then USDA FoodData Central using the saved key, then an AI estimate. The first step that answers wins, and the source is shown on the saved food.">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FBF7F2"/><stop offset="1" stop-color="#F3ECE2"/>
+    </linearGradient>
+    <filter id="sh2" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#1E2A22" flood-opacity="0.10"/></filter>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B9C4BC"/></marker>
+    <style>
+      text{font-family:"Segoe UI",Inter,system-ui,-apple-system,Arial,sans-serif}
+      .t{font-weight:800;fill:#1E2A22}
+      .s{fill:#5E6B62}
+      .tag{font-size:11px;font-weight:800;letter-spacing:.7px}
+      @keyframes flowy{to{stroke-dashoffset:-30}}
+      .flow{stroke-dasharray:6 8;animation:flowy 1.4s linear infinite}
+      @keyframes glow{0%,100%{opacity:.25}50%{opacity:.9}}
+      .glow{animation:glow 2s ease-in-out infinite}
+      @keyframes pop{0%{opacity:0}20%,80%{opacity:1}100%{opacity:0}}
+      .dot{animation:pop 3.2s linear infinite}
+      .d1{animation-delay:.8s}.d2{animation-delay:1.6s}.d3{animation-delay:2.4s}
+      @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+    </style>
+  </defs>
+
+  <rect width="1200" height="400" rx="26" fill="url(#bg2)"/>
+  <text x="44" y="50" class="t" font-size="25">Where the numbers come from</text>
+  <text x="44" y="76" class="s" font-size="14">A food stops at the first step that answers. The saved card shows the source.</text>
+
+  <!-- input -->
+  <g filter="url(#sh2)">
+    <rect x="44" y="142" width="176" height="92" rx="20" fill="#FFFFFF"/>
+  </g>
+  <circle cx="80" cy="188" r="17" fill="#E4F2EA"/>
+  <g transform="translate(71,179)" fill="none" stroke="#2E7D5B" stroke-width="2" stroke-linecap="round">
+    <path d="M1 8h16M1 13h16M1 18h10"/><path d="M1 3h16"/>
+  </g>
+  <text x="106" y="184" class="t" font-size="14.5">“2 boiled eggs”</text>
+  <text x="106" y="203" class="s" font-size="12">from your chat</text>
+  <text x="70" y="258" class="s" font-size="12.5">The AI sends a short</text>
+  <text x="70" y="276" class="s" font-size="12.5">food-database name</text>
+  <text x="70" y="294" class="s" font-size="12.5">and the grams eaten.</text>
+
+  <!-- arrows between steps -->
+  <path class="flow" d="M220 188 H252" stroke="#B9C4BC" stroke-width="3" fill="none" marker-end="url(#ar)"/>
+  <path class="flow" d="M466 188 H492" stroke="#B9C4BC" stroke-width="3" fill="none" marker-end="url(#ar)"/>
+  <path class="flow" d="M712 188 H738" stroke="#B9C4BC" stroke-width="3" fill="none" marker-end="url(#ar)"/>
+  <path class="flow" d="M958 188 H984" stroke="#B9C4BC" stroke-width="3" fill="none" marker-end="url(#ar)"/>
+
+  <!-- step 1 cache -->
+  <g filter="url(#sh2)">
+    <rect x="252" y="142" width="214" height="92" rx="20" fill="#FFFFFF"/>
+    <rect x="252" y="142" width="214" height="8" rx="4" fill="#6FD3A6"/>
+  </g>
+  <text x="272" y="178" class="tag" fill="#2E7D5B">STEP 1</text>
+  <text x="272" y="200" class="t" font-size="15">Saved result</text>
+  <text x="272" y="219" class="s" font-size="12">instant · works offline</text>
+
+  <!-- step 2 india seed -->
+  <g filter="url(#sh2)">
+    <rect x="492" y="142" width="220" height="92" rx="20" fill="#FFFFFF"/>
+    <rect x="492" y="142" width="220" height="8" rx="4" fill="#F4893B"/>
+  </g>
+  <text x="512" y="178" class="tag" fill="#C4621D">STEP 2 · INDIA ONLY</text>
+  <text x="512" y="200" class="t" font-size="15">India seed table</text>
+  <text x="512" y="219" class="s" font-size="12">~40 common foods · approximate</text>
+
+  <!-- step 3 USDA -->
+  <g filter="url(#sh2)">
+    <rect x="738" y="132" width="220" height="112" rx="20" fill="#FFFFFF" stroke="#2E7D5B" stroke-width="2"/>
+    <rect x="738" y="132" width="220" height="8" rx="4" fill="#2E7D5B"/>
+  </g>
+  <text x="758" y="168" class="tag" fill="#2E7D5B">STEP 3</text>
+  <text x="758" y="190" class="t" font-size="15">USDA FoodData Central</text>
+  <text x="758" y="209" class="s" font-size="11.5">your key, or the shared DEMO_KEY</text>
+  <text x="758" y="226" class="s" font-size="11.5">Settings shows “In use” + last lookup</text>
+
+  <!-- step 4 AI -->
+  <g filter="url(#sh2)">
+    <rect x="984" y="142" width="172" height="92" rx="20" fill="#FFFFFF"/>
+    <rect x="984" y="142" width="172" height="8" rx="4" fill="#8B6FD6"/>
+  </g>
+  <text x="1004" y="178" class="tag" fill="#6B4FBF">STEP 4</text>
+  <text x="1004" y="200" class="t" font-size="15">AI estimate</text>
+  <text x="1004" y="219" class="s" font-size="12">always marked approximate</text>
+
+  <!-- moving dots along the path -->
+  <circle class="dot" cx="236" cy="188" r="4.5" fill="#6FD3A6"/>
+  <circle class="dot d1" cx="479" cy="188" r="4.5" fill="#F4893B"/>
+  <circle class="dot d2" cx="725" cy="188" r="4.5" fill="#2E7D5B"/>
+  <circle class="dot d3" cx="971" cy="188" r="4.5" fill="#8B6FD6"/>
+
+  <!-- output card -->
+  <g filter="url(#sh2)">
+    <rect x="252" y="286" width="706" height="76" rx="18" fill="#FFFFFF"/>
+  </g>
+  <circle cx="286" cy="324" r="15" fill="#D7F0E3"/>
+  <path d="M279 324 l5 5 9 -10" fill="none" stroke="#2E7D5B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="312" y="318" class="t" font-size="14">Saved to your diary</text>
+  <text x="312" y="338" class="s" font-size="12.5">Egg, whole, boiled · 100 g · 155 kcal</text>
+  <rect x="628" y="307" width="306" height="34" rx="17" fill="#EAF6F4"/>
+  <text x="646" y="328" class="tag" fill="#1E6F6A">DATA: USDA FOODDATA CENTRAL</text>
+
+  <rect x="984" y="286" width="172" height="76" rx="18" fill="#FFF4E8"/>
+  <text x="1002" y="314" class="t" font-size="14">No match?</text>
+  <text x="1002" y="332" class="s" font-size="11.5">AI fills the gaps.</text>
+  <text x="1002" y="347" class="s" font-size="11.5">Shown as approximate.</text>
+</svg>

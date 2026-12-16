@@ -27,14 +27,25 @@ pub async fn dispatch(core: &Core, method: &str, args: Value) -> Res<Value> {
                 core.tz_min.store(m as i32, Ordering::Relaxed);
             }
             if let Some(k) = args["usda_key"].as_str() {
-                if !k.trim().is_empty() {
+                let val = if k.trim().is_empty() { "DEMO_KEY".to_string() } else { k.trim().to_string() };
+                let changed = core.usda_key.read().map(|w| *w != val).unwrap_or(true);
+                if changed {
                     if let Ok(mut w) = core.usda_key.write() {
-                        *w = k.trim().to_string();
+                        *w = val.clone();
+                    }
+                    // Old AI estimates were saved while no personal key was active. Retry them.
+                    if val != "DEMO_KEY" {
+                        core.with_db(|c| db::cache_clear_estimates(c))?;
                     }
                 }
             }
             Ok(json!({ "today": core.today() }))
         }
+
+        // Which food database key is active, and what the last lookup used.
+        "food_db_status" => Ok(nutrition::food_db_status(core)),
+        // Makes one small USDA request with the saved key and reports whether it works.
+        "food_db_check" => nutrition::food_db_check(core).await,
 
         // ---- profile ----
         "profile_get" => Ok(match profile::try_load(core)? {

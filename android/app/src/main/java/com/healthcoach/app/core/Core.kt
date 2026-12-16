@@ -41,14 +41,20 @@ object Core {
         json.decodeFromJsonElement(ser, raw(method, args))
 
     // ---- context ----
-    /** Call at start and on every resume so the core knows the phone's UTC offset (and optional USDA key). */
+    /** Call at start and on every resume so the core knows the phone's UTC offset and the USDA key ("" means the shared DEMO_KEY). */
     suspend fun setContext(usdaKey: String? = null) {
         val offsetMin = TimeZone.getDefault().getOffset(System.currentTimeMillis()) / 60_000
         raw("set_context", buildJsonObject {
             put("tz_offset_min", offsetMin)
-            if (!usdaKey.isNullOrBlank()) put("usda_key", usdaKey)
+            put("usda_key", usdaKey ?: "")
         })
     }
+
+    /** Which USDA key is active and what the last food lookup used. */
+    suspend fun foodDbStatus(): FoodDbStatus = req("food_db_status", FoodDbStatus.serializer())
+
+    /** Sends one tiny USDA request with the saved key and reports whether it works. */
+    suspend fun foodDbCheck(): FoodDbStatus = req("food_db_check", FoodDbStatus.serializer())
 
     // ---- profile ----
     suspend fun profile(): Profile? = raw("profile_get").let { if (it is JsonNull) null else json.decodeFromJsonElement(Profile.serializer(), it) }

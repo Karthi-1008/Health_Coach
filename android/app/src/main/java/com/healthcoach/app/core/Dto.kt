@@ -141,6 +141,27 @@ data class Logged(
 )
 
 @Serializable
+data class FoodDbLast(
+    val at: Long = 0,
+    val query: String = "",
+    /** What the USDA call did: ok, HTTP 401 (key rejected), not called (saved result), ... */
+    val usda: String = "",
+    /** Where the saved numbers came from: USDA FoodData Central, India seed table (approximate), AI estimate, ... */
+    val source: String = "",
+)
+
+@Serializable
+data class FoodDbStatus(
+    @SerialName("personal_key") val personalKey: Boolean = false,
+    @SerialName("key_hint") val keyHint: String = "",
+    /** "Your USDA key" or "Shared DEMO_KEY" */
+    val using: String = "",
+    val last: FoodDbLast? = null,
+    val ok: Boolean = true,
+    val message: String = "",
+)
+
+@Serializable
 data class LifeLogged(val kind: String = "", val value: Double = 0.0, val unit: String = "")
 
 @Serializable
