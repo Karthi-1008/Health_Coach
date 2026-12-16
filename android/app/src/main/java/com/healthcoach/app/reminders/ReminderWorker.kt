@@ -18,6 +18,7 @@ import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import com.healthcoach.app.HealthApp
 import com.healthcoach.app.MainActivity
+import com.healthcoach.app.R
 import com.healthcoach.app.core.Core
 import com.healthcoach.app.core.Reminder
 import java.util.concurrent.TimeUnit
@@ -66,7 +67,7 @@ class ReminderWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(c
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
         val n = NotificationCompat.Builder(ctx, CHANNEL)
-            .setSmallIcon(android.R.drawable.ic_dialog_info)
+            .setSmallIcon(R.drawable.ic_stat_health)
             .setContentTitle(r.title)
             .setContentText(r.body)
             .setStyle(NotificationCompat.BigTextStyle().bigText(r.body))
