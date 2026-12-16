@@ -1,0 +1,12 @@
+# Rust build output
+rust-core/target/
+
+# Android / Gradle build output
+android/.gradle/
+android/build/
+android/app/build/
+android/.kotlin/
+android/local.properties
+android/app/src/main/jniLibs/
+*.iml
+.idea/

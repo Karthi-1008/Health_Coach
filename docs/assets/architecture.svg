@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" aria-label="Health Coach architecture: Compose UI to Kotlin Core to Rust api.rs, with providers, nutrition, SQLite and web search">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B2018"/>
+      <stop offset="1" stop-color="#0E2B20"/>
+    </linearGradient>
+    <linearGradient id="kotlin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6A5ACD"/>
+      <stop offset="1" stop-color="#3F3CBB"/>
+    </linearGradient>
+    <linearGradient id="rust" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F4893B"/>
+      <stop offset="1" stop-color="#C25A15"/>
+    </linearGradient>
+    <linearGradient id="net" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3B9AE1"/>
+      <stop offset="1" stop-color="#2468A8"/>
+    </linearGradient>
+    <linearGradient id="local" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2E7D5B"/>
+      <stop offset="1" stop-color="#1B5A3F"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#fff" stroke-opacity=".045"/>
+    </pattern>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity=".35"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="640" fill="url(#bg)"/>
+  <rect width="1200" height="640" fill="url(#grid)"/>
+
+  <text x="48" y="58" font-family="Segoe UI, Arial, sans-serif" font-size="27" font-weight="800" fill="#fff">How Health Coach works</text>
+  <text x="48" y="84" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#9EC7B3">One Kotlin → Rust boundary. Every action is JSON. No UI code touches the database or an AI provider.</text>
+
+  <!-- Lane: Android app -->
+  <rect x="40" y="112" width="298" height="470" rx="26" fill="#ffffff" fill-opacity=".04" stroke="#ffffff" stroke-opacity=".1"/>
+  <text x="64" y="146" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="800" fill="#B9B2F5" letter-spacing="1.6">ANDROID APP · KOTLIN</text>
+
+  <g font-family="Segoe UI, Arial, sans-serif" filter="url(#sh)">
+    <g transform="translate(64 168)">
+      <rect width="250" height="80" rx="18" fill="#1E1B3A" stroke="#6A5ACD" stroke-opacity=".6"/>
+      <text x="18" y="34" font-size="15.5" font-weight="800" fill="#fff">Jetpack Compose UI</text>
+      <text x="18" y="56" font-size="12" fill="#BFBBEA">Home · Chat · Onboarding · Settings</text>
+    </g>
+    <g transform="translate(64 272)">
+      <rect width="250" height="70" rx="18" fill="#1E1B3A" stroke="#6A5ACD" stroke-opacity=".6"/>
+      <text x="18" y="31" font-size="15" font-weight="800" fill="#fff">AppViewModel</text>
+      <text x="18" y="51" font-size="12" fill="#BFBBEA">state, chat history, dashboard refresh</text>
+    </g>
+    <g transform="translate(64 366)">
+      <rect width="250" height="88" rx="18" fill="#1E1B3A" stroke="#6A5ACD" stroke-opacity=".6"/>
+      <text x="18" y="30" font-size="15" font-weight="800" fill="#fff">Core.kt → NativeCore</text>
+      <text x="18" y="50" font-size="12" fill="#BFBBEA">typed wrappers → JSON → JNI</text>
+      <text x="18" y="70" font-family="Consolas, monospace" font-size="11.5" fill="#9BF0C8">dispatch(method, json) → json</text>
+    </g>
+    <g transform="translate(64 478)">
+      <rect width="250" height="76" rx="18" fill="#1E1B3A" stroke="#6A5ACD" stroke-opacity=".6"/>
+      <text x="18" y="30" font-size="14.5" font-weight="800" fill="#fff">EncryptedSharedPreferences</text>
+      <text x="18" y="50" font-size="12" fill="#BFBBEA">API key in Android Keystore</text>
+      <text x="18" y="66" font-size="11.5" fill="#BFBBEA">passed to Rust at startup only</text>
+    </g>
+  </g>
+
+  <!-- Arrow Kotlin <-> Rust -->
+  <g stroke="#F4893B" stroke-width="3" fill="none" stroke-linecap="round">
+    <path d="M352 398 H400" stroke-dasharray="8 8">
+      <animate attributeName="stroke-dashoffset" values="32;0" dur="1.2s" repeatCount="indefinite"/>
+    </path>
+    <path d="M400 398 l8 -6 M400 398 l8 6" stroke-dasharray="none"/>
+  </g>
+  <text x="376" y="384" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" fill="#FFC58F">JNI</text>
+
+  <!-- Rust core -->
+  <rect x="420" y="112" width="470" height="470" rx="26" fill="#ffffff" fill-opacity=".04" stroke="#ffffff" stroke-opacity=".1"/>
+  <text x="444" y="146" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="800" fill="#FFC58F" letter-spacing="1.6">RUST CORE · libhealthcore.so</text>
+
+  <g font-family="Segoe UI, Arial, sans-serif" filter="url(#sh)">
+    <g transform="translate(444 168)">
+      <rect width="422" height="62" rx="16" fill="#3A2412" stroke="#F4893B" stroke-opacity=".65"/>
+      <text x="18" y="27" font-size="15" font-weight="800" fill="#fff">api.rs — one entry point</text>
+      <text x="18" y="46" font-size="12" fill="#FFD9B8">method router · ~25 methods (chat, dashboard, targets, profile…)</text>
+    </g>
+
+    <g transform="translate(444 248)">
+      <rect width="200" height="120" rx="16" fill="#1C3A2C" stroke="#6FD3A6" stroke-opacity=".5"/>
+      <text x="16" y="28" font-size="14" font-weight="800" fill="#fff">chat.rs</text>
+      <text x="16" y="48" font-size="11.5" fill="#C8E6D8">AI conversation + JSON</text>
+      <text x="16" y="65" font-size="11.5" fill="#C8E6D8">protocol. Saves foods</text>
+      <text x="16" y="82" font-size="11.5" fill="#C8E6D8">and lifestyle factors.</text>
+      <text x="16" y="104" font-size="11" fill="#9BF0C8">follow-up questions</text>
+    </g>
+    <g transform="translate(666 248)">
+      <rect width="200" height="120" rx="16" fill="#1C3A2C" stroke="#6FD3A6" stroke-opacity=".5"/>
+      <text x="16" y="28" font-size="14" font-weight="800" fill="#fff">nutrition.rs</text>
+      <text x="16" y="48" font-size="11.5" fill="#C8E6D8">cache → India seed →</text>
+      <text x="16" y="65" font-size="11.5" fill="#C8E6D8">USDA → AI estimate.</text>
+      <text x="16" y="82" font-size="11.5" fill="#C8E6D8">Label &amp; ingredient rules.</text>
+      <text x="16" y="104" font-size="11" fill="#9BF0C8">flags estimated values</text>
+    </g>
+    <g transform="translate(444 384)">
+      <rect width="200" height="120" rx="16" fill="#1C3A2C" stroke="#6FD3A6" stroke-opacity=".5"/>
+      <text x="16" y="28" font-size="14" font-weight="800" fill="#fff">dashboard.rs</text>
+      <text x="16" y="48" font-size="11.5" fill="#C8E6D8">~35 factors, status,</text>
+      <text x="16" y="65" font-size="11.5" fill="#C8E6D8">nudges, ranking, cards,</text>
+      <text x="16" y="82" font-size="11.5" fill="#C8E6D8">history, reminders.</text>
+      <text x="16" y="104" font-size="11" fill="#9BF0C8">partial-data guard</text>
+    </g>
+    <g transform="translate(666 384)">
+      <rect width="200" height="120" rx="16" fill="#1C3A2C" stroke="#6FD3A6" stroke-opacity=".5"/>
+      <text x="16" y="28" font-size="14" font-weight="800" fill="#fff">targets.rs</text>
+      <text x="16" y="48" font-size="11.5" fill="#C8E6D8">WHO/FAO/NIH baseline,</text>
+      <text x="16" y="65" font-size="11.5" fill="#C8E6D8">then AI refinement with</text>
+      <text x="16" y="82" font-size="11.5" fill="#C8E6D8">sanity guards.</text>
+      <text x="16" y="104" font-size="11" fill="#9BF0C8">saved locally</text>
+    </g>
+    <g transform="translate(444 520)">
+      <rect width="422" height="44" rx="14" fill="#2A1B10" stroke="#F4893B" stroke-opacity=".45"/>
+      <text x="18" y="28" font-family="Consolas, monospace" font-size="11.5" fill="#FFC58F">db.rs (SQLite) · profile.rs · providers.rs · websearch.rs</text>
+    </g>
+  </g>
+
+  <!-- Rust -> External -->
+  <g stroke="#3B9AE1" stroke-width="3" fill="none" stroke-linecap="round">
+    <path d="M890 320 H946" stroke-dasharray="8 8">
+      <animate attributeName="stroke-dashoffset" values="32;0" dur="1.2s" repeatCount="indefinite"/>
+    </path>
+    <path d="M946 320 l-8 -6 M946 320 l-8 6" stroke-dasharray="none"/>
+    <path d="M890 468 H946" stroke-dasharray="8 8">
+      <animate attributeName="stroke-dashoffset" values="0;32" dur="1.2s" repeatCount="indefinite"/>
+    </path>
+    <path d="M946 468 l-8 -6 M946 468 l-8 6" stroke-dasharray="none"/>
+  </g>
+
+  <!-- External lane -->
+  <text x="966" y="146" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="800" fill="#9ED0F5" letter-spacing="1.4">ON THE PHONE / CLOUD</text>
+
+  <g font-family="Segoe UI, Arial, sans-serif" filter="url(#sh)">
+    <g transform="translate(966 170)">
+      <rect width="196" height="140" rx="18" fill="#132A3C" stroke="#3B9AE1" stroke-opacity=".6"/>
+      <text x="16" y="30" font-size="14" font-weight="800" fill="#fff">AI provider (your key)</text>
+      <text x="16" y="52" font-size="11.5" fill="#C6E0F5">Gemini, Groq, OpenRouter,</text>
+      <text x="16" y="69" font-size="11.5" fill="#C6E0F5">Cerebras, Mistral, OpenAI,</text>
+      <text x="16" y="86" font-size="11.5" fill="#C6E0F5">Anthropic, xAI, DeepSeek,</text>
+      <text x="16" y="103" font-size="11.5" fill="#C6E0F5">Together, Ollama, Cloudflare</text>
+      <text x="16" y="124" font-size="11" fill="#9ED0F5">auto model pick + fallbacks</text>
+    </g>
+    <g transform="translate(966 330)">
+      <rect width="196" height="100" rx="18" fill="#132A3C" stroke="#3B9AE1" stroke-opacity=".6"/>
+      <text x="16" y="30" font-size="14" font-weight="800" fill="#fff">Food data</text>
+      <text x="16" y="52" font-size="11.5" fill="#C6E0F5">USDA FoodData Central</text>
+      <text x="16" y="69" font-size="11.5" fill="#C6E0F5">+ built-in India seed foods</text>
+      <text x="16" y="86" font-size="11" fill="#9ED0F5">AI fills the gaps, marked estimated</text>
+    </g>
+    <g transform="translate(966 450)">
+      <rect width="196" height="112" rx="18" fill="#132A3C" stroke="#3B9AE1" stroke-opacity=".6"/>
+      <text x="16" y="30" font-size="14" font-weight="800" fill="#fff">Web search</text>
+      <text x="16" y="52" font-size="11.5" fill="#C6E0F5">Grounds target refinement</text>
+      <text x="16" y="69" font-size="11.5" fill="#C6E0F5">with current guidance.</text>
+      <text x="16" y="92" font-size="11" fill="#9ED0F5">failures are swallowed → baseline</text>
+    </g>
+  </g>
+
+  <!-- Footer legend -->
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#9EC7B3">
+    <circle cx="52" cy="612" r="6" fill="#6A5ACD"/><text x="66" y="616">Kotlin (UI)</text>
+    <circle cx="196" cy="612" r="6" fill="#F4893B"/><text x="210" y="616">Rust core (logic + data)</text>
+    <circle cx="430" cy="612" r="6" fill="#3B9AE1"/><text x="444" y="616">Network (optional)</text>
+    <text x="1152" y="616" text-anchor="end">All local data lives in SQLite on the phone.</text>
+  </g>
+</svg>
